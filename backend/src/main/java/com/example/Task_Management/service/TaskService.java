@@ -61,4 +61,12 @@ public class TaskService {
         LocalDate today=LocalDate.now();
         return repo.findOverdueTasks(today);
     }
+
+    public boolean deleteTask(int id) {
+    if (repo.existsById(id)) {
+        repo.deleteById(id);
+        return true;
+    }
+    return false;
+}
 }
